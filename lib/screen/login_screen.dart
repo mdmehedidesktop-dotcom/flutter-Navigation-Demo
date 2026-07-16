@@ -2,8 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:project_1/custom_widget/text_widget.dart';
 import 'package:project_1/screen/reg.dart';
 
+import '../custom_widget/text_field.dart';
 import 'home.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -29,41 +31,14 @@ class _LoginScreenState extends State<LoginScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.network(
-              "https://coderangon.com/frontend/assets/images/logo/logo-dark.png",
+              "https://coderangon.com/frontend/assets/images/logo/lgo.png",
 
           ),
-          Text("LOGIN PAGE",style: TextStyle(
-            fontWeight: FontWeight.bold,
-              color: Colors.blue,fontSize: 35),),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              controller: email ,
-              decoration: InputDecoration(
-                labelText: "Email",
-                prefixIcon: Icon(Icons.email),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                )
-              ),
+          MyTextWidget(title: "Login Page"),
+              MyTextField(email: email,hint: "Email",),
+          MyTextField(email: password, hint: "Password"),
 
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              controller: password,
-              decoration: InputDecoration(
-                  labelText: "Password",
-                  prefixIcon: Icon(Icons.lock),
-                  suffixIcon: Icon(Icons.remove_red_eye),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  )
-              ),
 
-            ),
-          ),
           InkWell(
             onTap: (){
               if(email.text == "mdmehedidesktop@gmail.com" && password.text == "123456" ){
@@ -109,3 +84,5 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
+

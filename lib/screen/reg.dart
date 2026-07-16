@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:project_1/custom_widget/text_field.dart';
+import 'package:project_1/custom_widget/text_widget.dart';
 import 'package:project_1/screen/login_screen.dart';
 class RegScreen extends StatefulWidget {
   const RegScreen({super.key});
@@ -10,6 +12,15 @@ class RegScreen extends StatefulWidget {
 }
 
 class _RegScreenState extends State<RegScreen> {
+  TextEditingController name =TextEditingController();
+  TextEditingController email =TextEditingController();
+  TextEditingController phon =TextEditingController();
+  TextEditingController password =TextEditingController();
+
+
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,60 +33,10 @@ class _RegScreenState extends State<RegScreen> {
           Text("REGISTER PAGE",style: TextStyle(
             fontWeight: FontWeight.bold,
               color: Colors.blue,fontSize: 35),),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                labelText: "Name",
-                prefixIcon: Icon(Icons.email),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                )
-              ),
-
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                  labelText: "email",
-                  prefixIcon: Icon(Icons.email),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  )
-              ),
-
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                  labelText: "Phon num",
-                  prefixIcon: Icon(Icons.email),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  )
-              ),
-
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                  labelText: "Password",
-                  prefixIcon: Icon(Icons.lock),
-                  suffixIcon: Icon(Icons.remove_red_eye),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  )
-              ),
-
-            ),
-          ),
+          MyTextField(email: name, hint: "Enter Your Name",),
+          MyTextField(email: email, hint: "Enter Your Email"),
+          MyTextField(email: phon, hint: "Enter Your Phon"),
+          MyTextField(email: password, hint: "Enter Your Password"),
           InkWell(
             onTap: (){},
             child: Card(
