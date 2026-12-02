@@ -22,6 +22,70 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: Drawer(child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 100,),
+            MyTextWidget(title: "Contacts",tSize: 32,),
+            Card(
+              elevation: .2,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  spacing: 15,
+                  children: [
+                    Icon(Icons.settings),
+                    MyTextWidget(title:"Settings" )
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              elevation: .2,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  spacing: 15,
+                  children: [
+                    Icon(Icons.delete_sweep_outlined),
+                    MyTextWidget(title:"Clear history" )
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              elevation: .2,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  spacing: 15,
+                  children: [
+                    Icon(Icons.help_outline),
+                    MyTextWidget(title:"Help" )
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              elevation: .2,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  spacing: 15,
+                  children: [
+                    Icon(Icons.settings),
+                    MyTextWidget(title:"Settings" )
+                  ],
+                ),
+              ),
+            ),
+          ],
+
+        ),
+      ),),
+
       appBar: AppBar(title:
       MyTextWidget(title: "My Note App",tColor: Colors.black,
         tSize: 30,
